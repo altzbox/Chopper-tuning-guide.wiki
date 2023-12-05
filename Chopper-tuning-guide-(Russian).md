@@ -34,10 +34,10 @@ CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1
 
 В начале выполнения макроса в консоли будет текст с командой вида 
 "Use the following command to process the generated files: python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=0 --toff_min=8 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=5 --max_hstrt=5 --min_hend=5 --max_hend=5 --min_speed=20 --max_speed=150 --iterations=1."
-Лучше ее успеть скопировать — она пригодится для построения графика.
+Лучше ее успеть скопировать  — она пригодится для построения графика.
 
 После завершения работы макроса в директории /tmp/ появятся файлы csv с данными акселерометра под каждый прогон  головы. Эти файлы нужно обработать с помощью скрипта.  
-В консоли Клиппера вводим команду, которую скопировали в начале работы макроса.  
+В консоли хоста вводим команду, которую скопировали в начале работы макроса. 
 `python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=0 --toff_min=8 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=7 --max_hstrt=7 --min_hend=3 --max_hend=3 --min_speed=20 --max_speed=150 --iterations=1`  
 
 Скачиваем из директории /tmp/ файл interactive_plot.html и открываем его в браузере.  
@@ -52,7 +52,7 @@ CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1
 ![img_3.png](https://github.com/altzbox/Chopper-tuning-guide/blob/main/img/img_3.png)
 
 `CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=3 TOFF_MIN=2 TOFF_MAX=8 HSTRT_HEND_MAX=10 MIN_HSTRT=0 MAX_HSTRT=7 MIN_HEND=2 MAX_HEND=15 MIN_SPEED=55 MAX_SPEED=55 TRAVEL_DISTANCE=150 ITERATIONS=1`  
-Сбор данных будет проходить около 2 часов, на выходе получится около 1200 файлов csv. После окончания работы макроса запускаем скрипт с параметрами из консоли Клиппера. В нашем примере это:
+Сбор данных будет проходить около 2 часов, на выходе получится около 1200 файлов csv. После окончания работы макроса запускаем скрипт с параметрами из консоли хоста. В нашем примере это:
 `python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=3 --toff_min=2 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=0 --max_hstrt=7 --min_hend=2 --max_hend=15 --min_speed=55 --max_speed=55 --iterations=1`  
 
 Получаем график вида  

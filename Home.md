@@ -1,34 +1,31 @@
 1. Установка скрипта на хост с Клиппером.
 
-Создаем директорию
-`mkdir scripts`
-Копируем в нее файл скрипта chopper_plot.py
-Переходим в директорию scripts
-`cd scripts`
-Выдаем разрешение на запуск
-`chmod +x chopper_plot.py`
-
-Устанавливаем необходимые библиотеки
-`pip install pandas numpy tqdm plotly natsort`
+Создаем директорию  
+`mkdir scripts`  
+Копируем в нее файл скрипта chopper_plot.py  
+Переходим в директорию scripts  
+`cd scripts`  
+Выдаем разрешение на запуск  
+`chmod +x chopper_plot.py`  
+Устанавливаем необходимые библиотеки  
+`pip install pandas numpy tqdm plotly natsort`  
 
 2. Установка макроса в Клиппер.
-Копируем файл chopper_tune.cfg для портала на 2-х моторах stepper_x и stepper_y или chopper_tune_awd.cfg, если у вас конфигурация портала с 4-мя двигателями stepper_x, stepper_x1, stepper_y, stepper_y1.
-Прописываем файл в printer.cfg
-[include chopper_tune_awd.cfg]
+Копируем файл chopper_tune.cfg для портала на 2-х моторах stepper_x и stepper_y или chopper_tune_awd.cfg, если у вас конфигурация портала с 4-мя двигателями stepper_x, stepper_x1, stepper_y, stepper_y1.  
+Прописываем файл в printer.cfg  
+[include chopper_tune_awd.cfg]  
 
-3. Подключаем акселерометр.
+3. Подключаем акселерометр.  
 
-4. Калибровка.
-4.1. Определяем «рябые» скорости.
-В консоли Клиппера водим команду
-DUMP_TMC STEPPER=stepper_x REGISTER=chopconf
-В ответ получаем текущие параметры чоппера.
-
+4. Калибровка.  
+4.1. Определяем «рябые» скорости.  
+В консоли Клиппера водим команду  
+`DUMP_TMC STEPPER=stepper_x REGISTER=chopconf`  
+В ответ получаем текущие параметры чоппера.  
 CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1 
-
-Запускаем макрос с вашими текущими параметрами чоппера, которые выдал дамп и скоростью от от 20 до 150 мм/с. 
-Пример:
-CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=0 TOFF_MIN=8 TOFF_MAX=8 HSTRT_HEND_MAX=10 MIN_HSTRT=7 MAX_HSTRT=7 MIN_HEND=3 MAX_HEND=3 MIN_SPEED=20 MAX_SPEED=150 TRAVEL_DISTANCE=150 ITERATIONS=1
+Запускаем макрос с вашими текущими параметрами чоппера, которые выдал дамп и скоростью от от 20 до 150 мм/с.  
+Пример:  
+`CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=0 TOFF_MIN=8 TOFF_MAX=8 HSTRT_HEND_MAX=10 MIN_HSTRT=7 MAX_HSTRT=7 MIN_HEND=3 MAX_HEND=3 MIN_SPEED=20 MAX_SPEED=150 TRAVEL_DISTANCE=150 ITERATIONS=1`  
 
 Голова принтера совершит прогоны на заданных скоростях с шагом 1мм/с.
 
@@ -36,33 +33,26 @@ CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=0 TOF
 "Use the following command to process the generated files: python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=0 --toff_min=8 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=5 --max_hstrt=5 --min_hend=5 --max_hend=5 --min_speed=20 --max_speed=150 --iterations=1."
 Лучше ее успеть скопировать — она пригодится для построения графика.
 
-После завершения работы макроса в директории /tmp/ появятся файлы csv с данными акселерометра под каждый прогон  головы.
-Эти файлы нужно обработать с помощью скрипта.
-В консоли Клиппера вводим команду, которую скопировали в начале работы макроса.
-python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=0 --toff_min=8 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=7 --max_hstrt=7 --min_hend=3 --max_hend=3 --min_speed=20 --max_speed=150 --iterations=1
+После завершения работы макроса в директории /tmp/ появятся файлы csv с данными акселерометра под каждый прогон  головы. Эти файлы нужно обработать с помощью скрипта.  
+В консоли Клиппера вводим команду, которую скопировали в начале работы макроса.  
+`python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=0 --toff_min=8 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=7 --max_hstrt=7 --min_hend=3 --max_hend=3 --min_speed=20 --max_speed=150 --iterations=1`  
 
-Скачиваем из директории /tmp/ файл interactive_plot.html и открываем его в браузере.
+Скачиваем из директории /tmp/ файл interactive_plot.html и открываем его в браузере.  
 ![image](https://github.com/altzbox/Chopper-tuning-guide/assets/99175896/a28d640e-69bd-4b94-ab3c-18762ec73ed9)
 
-На графике будет обычно 2 пика. На скорости около 50мм/с и 100мм/с. Это «рябые» скорости.
-Нам нужна меньшая из этих скоростей. Например, 55мм/с.
+На графике будет обычно 2 пика. На скорости около 50мм/с и 100мм/с. Это «рябые» скорости. Нам нужна меньшая из этих скоростей. Например, 55мм/с.  
+Удаляем все файлы из директории /tmp/  
 
-Удаляем все файлы из директории /tmp/
+4.2. Запускаем макрос для перебора всех вариантов чоппера на выбранной ранее скорости.  
+`CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=3 TOFF_MIN=2 TOFF_MAX=8 HSTRT_HEND_MAX=10 MIN_HSTRT=0 MAX_HSTRT=7 MIN_HEND=2 MAX_HEND=15 MIN_SPEED=55 MAX_SPEED=55 TRAVEL_DISTANCE=150 ITERATIONS=1`  
+Сбор данных будет проходить около 2 часов. После окончания работы макроса запускаем скрипт, с параметрами из консоли. В нашем примере это:  
+`python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=3 --toff_min=2 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=0 --max_hstrt=7 --min_hend=2 --max_hend=15 --min_speed=55 --max_speed=55 --iterations=1`  
 
-4.2. Запускаем макрос для перебора всех вариантов чоппера на выбранной ранее скорости.
-
-CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=3 TOFF_MIN=2 TOFF_MAX=8 HSTRT_HEND_MAX=10 MIN_HSTRT=0 MAX_HSTRT=7 MIN_HEND=2 MAX_HEND=15 MIN_SPEED=55 MAX_SPEED=55 TRAVEL_DISTANCE=150 ITERATIONS=1
-Сбор данных будет проходить около 2 часов.
-После окончания работы макроса запускаем скрипт, с параметрами из консоли. В нашем примере это:
-
-python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=3 --toff_min=2 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=0 --max_hstrt=7 --min_hend=2 --max_hend=15 --min_speed=55 --max_speed=55 --iterations=1
-
-Получаем график вида 
+Получаем график вида  
 ![image](https://github.com/altzbox/Chopper-tuning-guide/assets/99175896/efaa92f8-c7f5-41b8-958c-733d06e98743)
 
-
-В этом примере минимальные вибрации при tbl=0 и toff=8. Увеличиваем эту область.
+В этом примере минимальные вибрации при tbl=0 и toff=8. Увеличиваем эту область.  
 ![image](https://github.com/altzbox/Chopper-tuning-guide/assets/99175896/701322d4-0069-4353-82ef-f1a53f9943bd)
  
-Выбираем вариант чоппера с минимальным значением магнитуды - это искомые параметры чоппера.
+Выбираем вариант чоппера с минимальным значением магнитуды - это искомые параметры чоппера.  
 Можно повторить процедуру с меньшими вариациями чоппера, например, только tbl=0 и toff=8 и перебрать hstrt и hend, но с большим количеством повторений iterations. В этом случае график будет построен по средним результатам, чтобы уменьшить влияние механики на показания.

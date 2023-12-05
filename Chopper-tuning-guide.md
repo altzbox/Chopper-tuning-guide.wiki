@@ -13,7 +13,7 @@ Install the necessary libraries
 2. Install the macro in Klipper.
 Copy the file [chopper_tune.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune.cfg) for a gantry with 2 motors stepper_x and stepper_y or [chopper_tune_awd.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune_awd.cfg) if you have a gantry configuration with 4 motors: stepper_x, stepper_x1, stepper_y, stepper_y1.  
 Write the file in printer.cfg  
-[include chopper_tune_awd.cfg].  
+`[include chopper_tune_awd.cfg]`.  
 
 3. Connect the accelerometer.  
 

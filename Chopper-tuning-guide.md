@@ -23,7 +23,7 @@ In the Klipper console, enter the command
 `DUMP_TMC STEPPER=stepper_x REGISTER=chopconf`.  
 In the output we get the current parameters of the chopper.  
 CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1  
-Run the macro with your current chopper parameters given by the dump, run_current and a speed from 20 to 150 mm/s.  
+Run the macro with your current chopper parameters given by the dump, run_current from printer.cfg and a speed from 20 to 150 mm/s.  
 Example:  
 ![img_1](https://github.com/altzbox/Chopper-tuning-guide/blob/main/img/img_1.png)
   
@@ -36,7 +36,7 @@ At the beginning of the macro execution, the console will display a text with a 
 It is better to copy it beforehand - it will come in handy for plotting the graph.
 
 After the macro is finished, csv files with accelerometer data for each run will appear in the /tmp/ directory. These files should be processed using a script.  
-Using the Klipper console, enter the command we copied at the beginning of the macro.  
+Using the host console, enter the command we copied at the beginning of the macro.  
 `python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=0 --toff_min=8 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=7 --max_hstrt=7 --min_hend=3 --max_hend=3 --min_speed=20 --max_speed=150 --iterations=1`.  
 
 Download the interactive_plot.html file from the /tmp/ directory and open it in a browser.  

@@ -23,7 +23,7 @@ In the Klipper console, enter the command
 `DUMP_TMC STEPPER=stepper_x REGISTER=chopconf`.  
 In the output we get the current parameters of the chopper.  
 CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1  
-Run the macro with your current chopper parameters given by the dump and a speed from 20 to 150 mm/s.  
+Run the macro with your current chopper parameters given by the dump, run_current and a speed from 20 to 150 mm/s.  
 Example:  
 ![img_1](https://github.com/altzbox/Chopper-tuning-guide/blob/main/img/img_1.png)
   

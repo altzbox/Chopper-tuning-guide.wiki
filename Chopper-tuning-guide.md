@@ -22,7 +22,7 @@
 В консоли Клиппера водим команду  
 `DUMP_TMC STEPPER=stepper_x REGISTER=chopconf`  
 В ответ получаем текущие параметры чоппера.  
-CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1 
+CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1  
 Запускаем макрос с вашими текущими параметрами чоппера, которые выдал дамп и скоростью от от 20 до 150 мм/с.  
 Пример:  
 ![image](https://github.com/altzbox/Chopper-tuning-guide/assets/99175896/b4f7bd96-820b-452a-bab8-1d0663091fbc)

@@ -1,15 +1,15 @@
 1. Установка скрипта на хост с Клиппером.
 
 Создаем директорию
-mkdir scripts
+`mkdir scripts`
 Копируем в нее файл скрипта chopper_plot.py
 Переходим в директорию scripts
-cd scripts
-Выдаем разрешение на запуск 
-chmod +x chopper_plot.py
+`cd scripts`
+Выдаем разрешение на запуск
+`chmod +x chopper_plot.py`
 
 Устанавливаем необходимые библиотеки
-pip install pandas numpy tqdm plotly natsort
+`pip install pandas numpy tqdm plotly natsort`
 
 2. Установка макроса в Клиппер.
 Копируем файл chopper_tune.cfg для портала на 2-х моторах stepper_x и stepper_y или chopper_tune_awd.cfg, если у вас конфигурация портала с 4-мя двигателями stepper_x, stepper_x1, stepper_y, stepper_y1.

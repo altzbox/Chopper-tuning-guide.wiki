@@ -2,7 +2,7 @@
 
 Создаем директорию  
 `mkdir scripts`  
-Копируем в нее файл скрипта chopper_plot.py  
+Копируем в нее файл скрипта [chopper_plot.py](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_plot.py)  
 Переходим в директорию scripts  
 `cd scripts`  
 Выдаем разрешение на запуск  
@@ -11,7 +11,7 @@
 `pip install pandas numpy tqdm plotly natsort`  
 
 2. Установка макроса в Клиппер.
-Копируем файл chopper_tune.cfg для портала на 2-х моторах stepper_x и stepper_y или chopper_tune_awd.cfg, если у вас конфигурация портала с 4-мя двигателями stepper_x, stepper_x1, stepper_y, stepper_y1.  
+Копируем файл [chopper_tune.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune.cfg) для портала на 2-х моторах stepper_x и stepper_y или [chopper_tune_awd.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune_awd.cfg), если у вас конфигурация портала с 4-мя двигателями stepper_x, stepper_x1, stepper_y, stepper_y1.  
 Прописываем файл в printer.cfg  
 [include chopper_tune_awd.cfg]  
 
@@ -45,7 +45,7 @@ CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1
 
 4.2. Запускаем макрос для перебора всех вариантов чоппера на выбранной ранее скорости.  
 `CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=3 TOFF_MIN=2 TOFF_MAX=8 HSTRT_HEND_MAX=10 MIN_HSTRT=0 MAX_HSTRT=7 MIN_HEND=2 MAX_HEND=15 MIN_SPEED=55 MAX_SPEED=55 TRAVEL_DISTANCE=150 ITERATIONS=1`  
-Сбор данных будет проходить около 2 часов. После окончания работы макроса запускаем скрипт, с параметрами из консоли. В нашем примере это:  
+Сбор данных будет проходить около 2 часов, на выходе получится около 1200 файлов csv. После окончания работы макроса запускаем скрипт с параметрами из консоли Клиппера. В нашем примере это:
 `python3 chopper_plot.py --current_min=2000 --current_max=2000 --tbl_min=0 --tbl_max=3 --toff_min=2 --toff_max=8 --hstrt_hend_max=10 --min_hstrt=0 --max_hstrt=7 --min_hend=2 --max_hend=15 --min_speed=55 --max_speed=55 --iterations=1`  
 
 Получаем график вида  

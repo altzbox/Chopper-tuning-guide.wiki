@@ -23,7 +23,7 @@
 `DUMP_TMC STEPPER=stepper_x REGISTER=chopconf`  
 В ответ получаем текущие параметры чоппера.  
 CHOPCONF: 224181f8 toff=8 hstrt=7 hend=3 tbl=3 tpfd=4 mres=2(64usteps) dedge=1  
-Запускаем макрос с вашими текущими параметрами чоппера, которые выдал дамп и скоростью от от 20 до 150 мм/с.  
+Запускаем макрос с вашими текущими параметрами чоппера, которые выдал дамп, настройкой тока run_current и скоростью от от 20 до 150 мм/с.  
 Пример:  
 
 ![img_1](https://github.com/altzbox/Chopper-tuning-guide/blob/main/img/img_1.png)

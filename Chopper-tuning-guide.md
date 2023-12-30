@@ -60,3 +60,6 @@ In this example, the minimum vibrations are at tbl=0 and toff=8. We enlarge this
  
 We select the chopper variant with the minimum magnitude value - these are the chopper parameters we are looking for.  
 You can repeat the procedure with smaller chopper variations, for example, only tbl=0 and toff=8 and search hstrt and hend, but with more iterations. In this case the graph will be plotted against the average results to reduce the influence of mechanical factors on the readings.
+
+I would be grateful if you find me on Discord altzbox#4007 and send me your plots including the motor model, driver and printer.
+I want to further optimize the algorithm and create a database with chopper parameters.

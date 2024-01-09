@@ -18,7 +18,7 @@ Copy the file [chopper_tune.cfg](https://github.com/altzbox/Chopper-tuning-guide
 Write the file in printer.cfg  
 `[include chopper_tune_awd.cfg]`.  
 
-3. Connect the accelerometer.  
+3. Connect the accelerometer to the print head.  
 
 4. Calibration.  
 4.1 Determine the "resonance" speeds.  

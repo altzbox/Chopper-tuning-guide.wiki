@@ -1,3 +1,6 @@
+This is not a Klipper TMC Autotune extension.
+The method is based on [Trinamic manual](https://www.analog.com/en/app-notes/AN-001.html) on behavioral chopper configuration.
+
 1. Install the script on a host with Klipper.
 
 Create a directory  

@@ -61,7 +61,7 @@ You get a graph like this
 In this example, the minimum vibrations are at tbl=0 and toff=8. We enlarge this area.  
 ![img_5.png](https://github.com/altzbox/Chopper-tuning-guide/blob/main/img/img_5.png)
  
-We select the chopper variant with the minimum magnitude value - these are the chopper parameters we are looking for.  
+We select the chopper variant with the minimum magnitude value - these are the chopper parameters we are looking for.  It should also be taken into account that with large values of tbl and toff, the chopper frequency decreases, which leads to the appearance of audible noise.
 You can repeat the procedure with smaller chopper variations, for example, only tbl=0 and toff=8 and search hstrt and hend, but with more iterations. In this case the graph will be plotted against the average results to reduce the influence of mechanical factors on the readings.
 
 I would be grateful if you find me on Discord altzbox#4007 or Telegram @altzbox and send me your plots including the motor model, driver and printer.

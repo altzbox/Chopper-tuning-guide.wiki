@@ -48,7 +48,7 @@ Download the interactive_plot.html file from the /tmp/ directory and open it in 
 There will normally be 2 peaks on the plot. At speeds around 50mm/s and 100mm/s. These are the "resonance" speeds. We need the lower of these speeds. For example, 55mm/s.  
 Delete all files from the /tmp/ directory  
 
-4.2 Run the macro to search all the chopper variants at the previously selected speed.  
+4.2 Run the macro to search all the chopper variants at the previously selected speed. Check the free disk space on the host. 575MB is required for data.  
 ![img_3.png](https://github.com/altzbox/Chopper-tuning-guide/blob/main/img/img_3.png)
 
 `CHOPPER_TUNE_AWD CURRENT_MIN_mA=2000 CURRENT_MAX_mA=2000 TBL_MIN=0 TBL_MAX=3 TOFF_MIN=2 TOFF_MAX=8 HSTRT_HEND_MAX=10 MIN_HSTRT=0 MAX_HSTRT=7 MIN_HEND=2 MAX_HEND=15 MIN_SPEED=55 MAX_SPEED=55 TRAVEL_DISTANCE=150 ITERATIONS=1`.  

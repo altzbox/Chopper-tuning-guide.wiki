@@ -11,7 +11,7 @@ Go to the scripts directory
 Grant permission to run  
 `chmod +x chopper_plot.py`.  
 Install the necessary libraries  
-`pip install pandas numpy tqdm plotly natsort`.  
+`sudo apt install python3-pandas python3-numpy python3-tqdm python3-plotly python3-natsort`.  
 
 2. Install the macro in Klipper.
 Copy the file [chopper_tune.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune.cfg) for a gantry with 2 motors stepper_x and stepper_y or [chopper_tune_awd.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune_awd.cfg) if you have a gantry configuration with 4 motors: stepper_x, stepper_x1, stepper_y, stepper_y1.  

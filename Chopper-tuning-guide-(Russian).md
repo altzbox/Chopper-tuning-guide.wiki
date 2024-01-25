@@ -10,7 +10,7 @@
 Выдаем разрешение на запуск  
 `chmod +x chopper_plot.py`  
 Устанавливаем необходимые библиотеки  
-`pip install pandas numpy tqdm plotly natsort`  
+`sudo apt install python3-pandas python3-numpy python3-tqdm python3-plotly python3-natsort`  
 
 2. Установка макроса в Клиппер.
 Копируем файл [chopper_tune.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune.cfg) для портала на 2-х моторах stepper_x и stepper_y или [chopper_tune_awd.cfg](https://github.com/altzbox/Chopper-tuning-guide/blob/main/chopper_tune_awd.cfg), если у вас конфигурация портала с 4-мя двигателями stepper_x, stepper_x1, stepper_y, stepper_y1.  

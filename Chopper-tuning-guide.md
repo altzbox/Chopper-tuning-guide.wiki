@@ -2,6 +2,7 @@
 https://github.com/MRX8024/chopper-resonance-tuner/tree/main   
 Installation of the script, macros and creation of graphs are automated. Test times have been optimized.
 
+_______________________________________   
 
 This is not a Klipper TMC Autotune extension.
 The method is based on [Trinamic manual](https://www.analog.com/en/app-notes/AN-001.html) on behavioral chopper configuration.
